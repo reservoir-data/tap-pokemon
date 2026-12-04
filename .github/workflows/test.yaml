@@ -22,7 +22,7 @@ jobs:
     with:
       lint-args: ""
       runtime-paths: |
-        tap_pokemon/**
+        src/**
         tests/**
         pyproject.toml
         tox.ini
