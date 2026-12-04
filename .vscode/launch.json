@@ -9,7 +9,7 @@
             "type": "python",
             "request": "launch",
             "cwd": "${workspaceFolder}",
-            "program": "tap_pokemon",
+            "program": "src/tap_pokemon",
             "args": [
                 "--config",
                 ".secrets/config.json",
