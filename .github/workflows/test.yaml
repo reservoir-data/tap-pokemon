@@ -15,16 +15,7 @@ permissions: {}
 
 jobs:
   ci:
-    uses: reservoir-data/actions/.github/workflows/test-python.yml@v0.0.1a3
+    uses: reservoir-data/actions/.github/workflows/test-python.yml@7ec2300c4dab5ee7af9a495c3363151ae9a3bf1e # v0.0.1a4
     permissions:
       contents: read
       pull-requests: read
-    with:
-      lint-args: ""
-      runtime-paths: |
-        src/**
-        tests/**
-        pyproject.toml
-        tox.ini
-        uv.lock
-        .github/workflows/**

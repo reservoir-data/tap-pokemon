@@ -1,10 +1,9 @@
 [build-system]
 build-backend = "hatchling.build"
-requires = [ "hatchling", "hatch-vcs" ]
+requires = [ "hatch-vcs", "hatchling" ]
 
 [project]
 name = "tap-pokemon"
-dynamic = [ "version" ]
 description = "Singer tap for Pokemon, built with the Meltano SDK for Singer Taps."
 readme = "README.md"
 keywords = [
@@ -20,6 +19,7 @@ classifiers = [
   "Programming Language :: Python :: 3.14",
   "Programming Language :: Python :: 3.15",
 ]
+dynamic = [ "version" ]
 dependencies = [
   "requests-cache~=1.3.0",
   "singer-sdk~=0.55.0a1",
@@ -36,6 +36,7 @@ tap-pokemon = "tap_pokemon.tap:TapPokemon.cli"
 
 [dependency-groups]
 dev = [
+  "deptry>=0.25",
   { include-group = "testing" },
   { include-group = "typing" },
 ]
@@ -59,10 +60,9 @@ ignore = [
   "missing-trailing-comma",
   "single-line-implicit-string-concatenation",
 ]
-per-file-ignores."noxfile.py" = [ "ANN" ]
 per-file-ignores."tests/*" = [ "ANN" ]
 flake8-annotations.allow-star-arg-any = true
-isort.known-first-party = [ "tap_neon" ]
+isort.known-first-party = [ "tap_pokemon" ]
 isort.required-imports = [ "from __future__ import annotations" ]
 pydocstyle.convention = "google"
 
@@ -89,3 +89,31 @@ log_level = "INFO"
 minversion = "9"
 strict = true
 testpaths = [ "tests" ]
+
+[tool.tox]
+requires = [
+  "tox>=4.67",
+  "tox-uv>=1.37",
+]
+env_list = [
+  "dependencies",
+  "typing",
+  { prefix = "3.", start = 13 },
+]
+[tool.tox.env.dependencies]
+description = "check for unused, missing and transitive dependencies"
+dependency_groups = [ "dev" ]
+commands = [ [ "deptry", "src" ] ]
+[tool.tox.env.typing]
+description = "type checks"
+dependency_groups = [ "testing", "typing" ]
+commands = [
+  [ "mypy", { replace = "posargs", default = [ "src", "tests" ], extend = true } ],
+  [ "ty", "check", { replace = "posargs", default = [ "src", "tests" ], extend = true } ],
+]
+[tool.tox.env_run_base]
+runner = "uv-venv-lock-runner"
+description = "run tests on Python {py_dot_ver}"
+dependency_groups = [ "testing" ]
+pass_env = [ "TAP_POKEMON_*" ]
+commands = [ [ "pytest", { replace = "posargs", default = [ "tests" ], extend = true } ] ]
